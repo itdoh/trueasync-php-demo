@@ -1,0 +1,14 @@
+[Unit]
+Description=NGINX Unit (TrueAsync build)
+After=network.target
+
+[Service]
+Type=forking
+User=root
+ExecStart=/opt/unit/sbin/unitd --log /tmp/unit/unit.log --state /tmp/unit --control unix:/tmp/unit/control.unit.sock --modules /opt/unit/lib/unit/modules
+ExecStartPost=/bin/sh -c 'curl -sS -X PUT --data-binary @/opt/app/unit/unit-config.json --unix-socket /tmp/unit/control.unit.sock http://localhost/config > /dev/null'
+ExecStop=/bin/pkill -TERM unitd
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

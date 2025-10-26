@@ -1,0 +1,17 @@
+{
+  "applications": {
+    "php-trueasync-demo": {
+      "type": "php",
+      "async": true,
+      "processes": 2,
+      "entrypoint": "/opt/app/src/entrypoint.php",
+      "working_directory": "/opt/app",
+      "root": "/opt/app"
+    }
+  },
+  "listeners": {
+    "127.0.0.1:8080": {
+      "pass": "applications/php-trueasync-demo"
+    }
+  }
+}
